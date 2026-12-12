@@ -1,0 +1,9 @@
+﻿ml/data/
+*.wav
+*.webm
+*.ogg
+*.mp3
+.env*
+node_modules/
+__pycache__/
+.venv/
