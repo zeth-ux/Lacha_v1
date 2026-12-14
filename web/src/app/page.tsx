@@ -1,69 +1,62 @@
-import Image from "next/image";
+import { StartButton } from "@/components/start-button";
+import { ACTIVE_DIALECT } from "@/config/dialect";
+
+// Home screen (UI_DESIGN.md screen 1).
+// Clip count is 0 until the clips table exists; it will come from Supabase then.
+const clipCount = 0;
 
 export default function Home() {
+  const { state, name, clipGoal } = ACTIVE_DIALECT;
+  const percent = Math.min(100, Math.round((clipCount / clipGoal) * 100));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-between gap-10 px-6 py-12 text-center">
+      <header className="flex flex-col items-center gap-3 pt-6">
+        <p className="text-sm font-semibold uppercase tracking-widest text-batik-gold">
+          Lacha
+        </p>
+        <h1 className="text-4xl font-extrabold leading-tight">
+          Tolong AI pehe {name} 🔊
+        </h1>
+        <p className="text-base text-foreground/70">
+          Help AI understand {name}. Rakam suara mu, dengar orang lain, dan
+          ajar AI pertama yang faham {name}.
+        </p>
+      </header>
+
+      <section aria-label="Progress" className="w-full">
+        <div className="mb-2 flex justify-between text-sm">
+          <span className="font-medium">
+            {state}: {clipCount.toLocaleString("ms-MY")} klip
+          </span>
+          <span className="text-foreground/60">
+            Sasaran {clipGoal.toLocaleString("ms-MY")}
+          </span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div
+          className="h-3 w-full overflow-hidden rounded-full bg-batik-gold/20"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={clipGoal}
+          aria-valuenow={clipCount}
+        >
+          <div
+            className="h-full rounded-full bg-batik-gold"
+            style={{ width: `${percent}%` }}
+          />
         </div>
-      </main>
-    </div>
+        <p className="mt-3 text-sm text-foreground/60">
+          Papan markah daerah akan datang. Kota Bharu vs Pasir Mas vs Tumpat 🔥
+        </p>
+      </section>
+
+      <div className="flex w-full flex-col items-center gap-4 pb-6">
+        <StartButton />
+        <p className="text-xs text-foreground/50">
+          Tak perlu daftar. Suara mu hanya diguna untuk latih AI, dengan
+          kebenaran mu.
+        </p>
+      </div>
+    </main>
   );
 }
