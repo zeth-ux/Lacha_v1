@@ -1,11 +1,9 @@
-// The dialect is a setting, never hard-coded in logic (CLAUDE.md rule 9).
-// To add another state later, add an entry here and switch ACTIVE_DIALECT.
-
 export type Dialect = {
   id: string;
-  state: string; // state name, shown in the UI
-  name: string; // what locals call the dialect
-  clipGoal: number; // collective goal for the progress bar
+  state: string;
+  name: string;
+  clipGoal: number;
+  districts: string[]; // add this
 };
 
 export const DIALECTS = {
@@ -14,7 +12,10 @@ export const DIALECTS = {
     state: "Kelantan",
     name: "Kelate",
     clipGoal: 5000,
+    districts: [
+      "Kota Bharu", "Pasir Mas", "Tumpat", "Bachok", "Pasir Puteh",
+      "Tanah Merah", "Machang", "Kuala Krai", "Gua Musang", "Jeli",
+      "Luar Kelantan",
+    ],
   },
 } satisfies Record<string, Dialect>;
-
-export const ACTIVE_DIALECT: Dialect = DIALECTS.kelantan;
